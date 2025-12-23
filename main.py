@@ -2,6 +2,7 @@ class Car:
     def __init__(self, model):
         self.model = model
         self.__mileage = 0 
+        self.is_moving = True
 
     def drive(self):
         print(f"{self.model} is driving!")
@@ -14,10 +15,14 @@ class Car:
             self.__mileage = new_miles
         else:
             print("Error: You can't roll back mileage!")
-
-
+    
     def make_sound(self):
         print("Beep Beep!")
+
+
+    def apply_break(self):
+        print(f"{self.model} is Slowing down...")
+        self.is_moving = False
 
 
 class ElectricCar(Car):
@@ -45,6 +50,7 @@ my_ev.charge()
 my_ev.update_mileage(150)
 my_ev.read_mileage()
 my_ev.update_mileage(100) 
+my_ev.apply_break()
 
 print("\n--- Testing Polymorphism ---")
 garage = [Car("Toyota"), ElectricCar("BYD", 60), Truck("Volvo")]
@@ -52,3 +58,4 @@ garage = [Car("Toyota"), ElectricCar("BYD", 60), Truck("Volvo")]
 for vehicle in garage:
     print(f"{vehicle.model}: ", end="")
     vehicle.make_sound()
+
